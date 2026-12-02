@@ -63,6 +63,8 @@ class Download extends \Civi\Api4\Action\SearchDisplay\Download {
           'key' => $column['key'],
           'label' => $column['label'] ?? '',
           'type' => $column['type'] ?? NULL,
+          // SearchKit stores 'text-left' / 'text-center' / 'text-right'.
+          'alignment' => preg_replace('/^text-/', '', (string) ($column['alignment'] ?? '')),
         ];
       }
     }
@@ -74,6 +76,10 @@ class Download extends \Civi\Api4\Action\SearchDisplay\Download {
       // Keep the display's own label (matchColumns falls back to key).
       $column['label'] = $displayColumns[$index]['label'];
       $column['type'] = $displayColumns[$index]['type'];
+      // "Auto" alignment follows the display column's alignment.
+      if ($column['align'] === '' && in_array($displayColumns[$index]['alignment'], ['left', 'center', 'right'], TRUE)) {
+        $column['align'] = $displayColumns[$index]['alignment'];
+      }
     }
     unset($column);
     $widths = Layout::resolveWidths($columns);
@@ -127,6 +133,18 @@ class Download extends \Civi\Api4\Action\SearchDisplay\Download {
       throw new \CRM_Core_Exception(E::ts('No PDF layout has been set up for this search display.'));
     }
     return $layout;
+  }
+
+  /**
+   * Format values exactly as the SearchKit table display does.
+   *
+   * SearchDisplay.download overrides this to return raw numbers/dates for
+   * spreadsheets (e.g. unformatted money); a printed report should look like
+   * the screen, so use SearchKit's display formatting instead (currency,
+   * the column's number/date format, Yes/No for booleans).
+   */
+  protected function formatViewValue($key, $rawValue, $data, $dataType, $format = NULL) {
+    return \Civi\Api4\Action\SearchDisplay\AbstractRunAction::formatViewValue((string) $key, $rawValue, $data, $dataType, $format);
   }
 
   /**
