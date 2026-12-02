@@ -1,0 +1,19 @@
+<div id="bootstrap-theme" crm-dialog="crmSearchTask">
+  <form ng-controller="searchkitPdfTask as $ctrl">
+    <p>
+      <strong ng-if="$ctrl.ids.length">{{:: ts('Create a PDF report of %1 %2', {1: $ctrl.ids.length, 2: $ctrl.entityTitle}) }}</strong>
+      <strong ng-if="!$ctrl.ids.length">{{:: ts('Create a PDF report of %1 %2', {1: $ctrl.taskManager.getRowCount(), 2: $ctrl.entityTitle}) }}</strong>
+    </p>
+    <p class="help-block">{{:: ts('Page set-up and column widths come from this display\'s PDF layout.') }}</p>
+    <div ng-if="$ctrl.progress !== null" class="crm-search-task-progress">
+      <h5>{{:: ts('Generating PDF...') }}</h5>
+      <div class="progress">
+        <div class="progress-bar progress-bar-striped active" role="progressbar" ng-style="{width: '' + $ctrl.progress + '%'}"></div>
+      </div>
+    </div>
+    <div ng-if="$ctrl.error" class="alert alert-danger">{{ $ctrl.error }}</div>
+
+    <crm-dialog-button text="ts('Cancel')" icons="{primary: 'fa-times'}" on-click="$ctrl.cancel()" disabled="$ctrl.run"></crm-dialog-button>
+    <crm-dialog-button text="ts('Download PDF')" icons="{primary: $ctrl.run ? 'fa-spin fa-spinner' : 'fa-file-pdf'}" on-click="$ctrl.download()" disabled="$ctrl.run"></crm-dialog-button>
+  </form>
+</div>

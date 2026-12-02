@@ -1,0 +1,64 @@
+.searchkit-pdf-form h3 {
+  margin-top: 1.25em;
+}
+
+table.searchkit-pdf-columns {
+  width: auto;
+  min-width: 60%;
+}
+
+table.searchkit-pdf-columns td {
+  vertical-align: middle;
+}
+
+table.searchkit-pdf-columns tr.searchkit-pdf-excluded td:not(.searchkit-pdf-include) {
+  opacity: .45;
+}
+
+table.searchkit-pdf-columns .searchkit-pdf-effective {
+  margin-left: .4em;
+  white-space: nowrap;
+}
+
+table.searchkit-pdf-columns tfoot td {
+  border-top: 2px solid var(--crm-c-divider, #ccc);
+}
+
+.searchkit-pdf-total.crm-error {
+  color: var(--crm-c-danger, #c00);
+}
+
+.searchkit-pdf-preview {
+  margin: 1em 0;
+  max-width: 900px;
+}
+
+.searchkit-pdf-preview-bar {
+  display: flex;
+  height: 2.4em;
+  border: 1px solid var(--crm-c-divider, #bbb);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--crm-c-background, #fff);
+}
+
+.searchkit-pdf-preview-col {
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0 .35em;
+  line-height: 2.4em;
+  font-size: .85em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-right: 1px solid var(--crm-c-divider, #bbb);
+  background: var(--crm-c-light, #eef2f6);
+  box-sizing: border-box;
+}
+
+.searchkit-pdf-preview-col:nth-child(even) {
+  background: var(--crm-c-secondary-light, #dde5ee);
+}
+
+.searchkit-pdf-preview-col:last-child {
+  border-right: 0;
+}

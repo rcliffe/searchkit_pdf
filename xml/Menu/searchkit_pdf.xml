@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<menu>
+  <item>
+    <path>civicrm/admin/searchpdf</path>
+    <page_callback>CRM_SearchkitPdf_Page_Admin</page_callback>
+    <title>SearchKit PDF Reports</title>
+    <desc>Page set-up and column widths for PDF reports of SearchKit displays.</desc>
+    <access_arguments>administer search_kit</access_arguments>
+    <adminGroup>Customize Data and Screens</adminGroup>
+  </item>
+  <item>
+    <path>civicrm/admin/searchpdf/edit</path>
+    <page_callback>CRM_SearchkitPdf_Form_Layout</page_callback>
+    <title>PDF Layout</title>
+    <access_arguments>administer search_kit</access_arguments>
+  </item>
+  <item>
+    <path>civicrm/searchpdf/download</path>
+    <page_callback>CRM_SearchkitPdf_Page_Download</page_callback>
+    <title>Download PDF Report</title>
+    <access_arguments>access CiviCRM</access_arguments>
+  </item>
+</menu>
